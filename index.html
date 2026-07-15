@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part I of the Indian Constitution: Test Paper</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom: 5px;
+}
+
+h3{
+    text-align:center;
+    color:#7f8c8d;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+.question{
+    margin-bottom:25px;
+    padding:15px;
+    border-left:5px solid #3498db;
+    background:#fafafa;
+    position: relative;
+    border-radius: 0 5px 5px 0;
+}
+
+.question p{
+    font-weight:bold;
+    white-space: pre-line;
+    margin-top: 0;
+}
+
+.options label{
+    display:block;
+    margin:6px 0;
+    cursor:pointer;
+    padding:6px;
+    border-radius:4px;
+    transition: background 0.2s;
+}
+
+.options label:hover {
+    background: #f0f0f0;
+}
+
+.options input {
+    margin-right: 10px;
+}
+
+/* Gray out and prevent pointer actions on disabled options */
+.options.disabled-options label {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.options.disabled-options label:hover {
+    background: none;
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#219150;
+}
+
+#result{
+    margin-top:30px;
+    padding:20px;
+    background:#eef9ee;
+    border:1px solid #27ae60;
+    display:none;
+    border-radius: 5px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+    margin-top: 5px;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+    margin-top: 5px;
+}
+
+.instant-feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+</style>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<script>
+  window.addEventListener("load", function () {
+      alert("this website is owned by shresth3125");
+  });
+</script>
+
+<body>
+
+<div class="container">
+
+<h1>Part I of the Indian Constitution: Test Paper</h1>
+<h3>Time Allowed: 60 Minutes | Total Questions: 30</h3>
+
+<form id="quizForm"></form>
+
+<div class="rainbow-button-wrapper">
+  <button type="button" id="submitBtn" onclick="submitQuiz()">
+      🚀 Want to Submit Test? Click here 
+  </button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+q:"Q1. Consider the following statements regarding the official designation of the country under Article 1:\n\n1. The phrase \"India, that is Bharat\" was a constitutional compromise to balance modern international identity with ancient civilizational continuity.\n2. The Constitution establishes a hierarchy of usage where \"India\" is preferred for international treaties and \"Bharat\" for domestic governance.\n3. Both names hold equal constitutional validity.\n\nWhich of the statements given above are correct?",
+type:"single",
+options:["A) 1 and 2 only","B) 2 and 3 only","C) 1 and 3 only","D) 1, 2, and 3"],
+answer:"C) 1 and 3 only"
+},
+{
+q:"Q2. In the context of the Indian federal structure, which of the following statements best explains why India is described as a \"Union of States\" rather than a \"Federation of States\"?",
+type:"single",
+options:[
+"A) The Indian Union is the result of a voluntary agreement among the states, but they have surrendered their right to secede.",
+"B) The states do not possess their own separate constitutions, and the Union was not formed through an agreement between preexisting sovereign states.",
+"C) The states are mere administrative departments of the central government with no constitutional autonomy.",
+"D) The territorial integrity of the states is guaranteed by the Constitution, unlike in the United States."
+],
+answer:"B) The states do not possess their own separate constitutions, and the Union was not formed through an agreement between preexisting sovereign states."
+},
+{
+q:"Q3. Under Article 1(3), the \"Territory of India\" is a wider expression than the \"Union of India.\" Which of the following are included in the \"Territory of India\"?\n\n1. Territories of the States.\n2. Union Territories specified in the First Schedule.\n3. Territories that may be acquired by the Government of India at any future time.\n\nSelect the correct answer using the code given below:",
+type:"single",
+options:["A) 1 and 2 only","B) 1 and 3 only","C) 2 and 3 only","D) 1, 2, and 3"],
+answer:"D) 1, 2, and 3"
+},
+{
+q:"Q4. Suppose India takes administrative and military control of an uninhabited island in the Indian Ocean. Under the constitutional framework of Article 1(3)(c):",
+type:"single",
+options:[
+"A) The island automatically becomes a Union Territory of India upon acquisition.",
+"B) A constitutional amendment under Article 368 is mandatory to legally define it as part of the \"Territory of India\".",
+"C) It instantly becomes part of the \"Territory of India,\" and its status as a State or Union Territory will be determined subsequently by Parliament.",
+"D) It cannot be integrated into India unless a formal international treaty is signed and ratified by a two-thirds majority in Parliament."
+],
+answer:"C) It instantly becomes part of the \"Territory of India,\" and its status as a State or Union Territory will be determined subsequently by Parliament."
+},
+{
+q:"Q5. Under the constitutional framework of Article 2, which of the following actions can Parliament perform?\n\n1. Admit a foreign territory into the Union of India as a new State.\n2. Establish a new State in a territory that was not previously part of India.\n3. Convert an acquired territory directly into a new Union Territory without a constitutional amendment.\n\nSelect the correct answer using the code given below:",
+type:"single",
+options:["A) 1 and 2 only","B) 2 and 3 only","C) 1 and 3 only","D) 1, 2, and 3"],
+answer:"A) 1 and 2 only"
+},
+{
+q:"Q6. During the integration of Sikkim, the 35th Constitutional Amendment Act, 1974, introduced Article 2A, creating the category of an \"Associate State\". Which of the following were features of this status?\n\n1. Sikkim could send two representatives to the Indian Parliament who could participate in all proceedings and vote in the election of the President and Vice President.\n2. Sikkim's defense, external affairs, and communications were handled by the Government of India.\n3. The people of Sikkim were eligible to take civil services examinations like the UPSC.\n\nSelect the correct answer using the code given below:",
+type:"single",
+options:["A) 1 and 2 only","B) 2 and 3 only","C) 1 and 3 only","D) 1, 2, and 3"],
+answer:"B) 2 and 3 only"
+},
+{
+q:"Q7. Why did the framers of the Constitution deliberately choose not to guarantee the territorial integrity of states under Article 3?",
+type:"single",
+options:[
+"A) To maintain the colonial-era administrative boundaries of the British Raj without any changes.",
+"B) Because the pre-independence boundaries were drawn based on administrative convenience and lacked cultural, linguistic, or political coherence.",
+"C) To allow the President to directly govern any state by altering its boundaries at will.",
+"D) To encourage the states to eventually draft their own individual constitutions."
+],
+answer:"B) Because the pre-independence boundaries were drawn based on administrative convenience and lacked cultural, linguistic, or political coherence."
+},
+{
+q:"Q8. Which of the following powers are explicitly granted to Parliament under Article 3?\n\n1. Form a new state by uniting parts of two or more existing states.\n2. Increase or diminish the geographical area of any state.\n3. Alter the name of any Union Territory or State.\n4. Cede Indian territory to a foreign power.\n\nSelect the correct answer using the code given below:",
+type:"single",
+options:["A) 1, 2, and 3 only","B) 2, 3, and 4 only","C) 1 and 3 only","D) 1, 2, 3, and 4"],
+answer:"A) 1, 2, and 3 only"
+},
+{
+q:"Q9. Consider the following sequence of events regarding the reorganization of a state under Article 3:\n\n1. Introduction of the bill in either House of Parliament.\n2. Recommendation of the bill by the President.\n3. Referral of the bill to the concerned state legislature by the President.\n4. Passage of the bill by a simple majority in both Houses of Parliament.\n\nWhat is the correct chronological order of the steps required to pass the bill?",
+type:"single",
+options:["A) 2 → 1 → 3 → 4","B) 2 → 3 → 1 → 4","C) 3 → 2 → 1 → 4","D) 1 → 3 → 2 → 4"],
+answer:"B) 2 → 3 → 1 → 4"
+},
+{
+q:"Q10. During the state reorganization process, the President refers a bill altering the boundary of State \"X\" to its state legislature. If the state legislature rejects the bill and refuses to return it within the specified timeframe, what is the legal consequence?",
+type:"single",
+options:[
+"A) The bill lapses and cannot be introduced in Parliament.",
+"B) Parliament can still proceed with the bill, as the views of the state legislature are non-binding, and the timeline can be bypassed.",
+"C) The bill must be referred to a joint sitting of Parliament to override the state's veto.",
+"D) The President must issue a special executive order to extend the timeframe indefinitely."
+],
+answer:"B) Parliament can still proceed with the bill, as the views of the state legislature are non-binding, and the timeline can be bypassed."
+},
+{
+q:"Q11. If Parliament decides to reorganize a state, which of the following schedules of the Constitution must automatically be amended?",
+type:"single",
+options:["A) First Schedule and Third Schedule","B) Second Schedule and Fourth Schedule","C) First Schedule and Fourth Schedule","D) Fifth Schedule and Sixth Schedule"],
+answer:"C) First Schedule and Fourth Schedule"
+},
+{
+q:"Q12. Under Article 4, laws made for the reorganization of states are not deemed to be amendments of the Constitution under Article 368. What is the practical significance of this provision?",
+type:"single",
+options:[
+"A) Such laws do not require the assent of the President.",
+"B) Such laws can be passed by Parliament using a simple majority, just like ordinary legislation.",
+"C) Such laws cannot be subjected to judicial review by the Supreme Court.",
+"D) The state legislatures must ratify these laws by a special majority."
+],
+answer:"B) Such laws can be passed by Parliament using a simple majority, just like ordinary legislation."
+},
+{
+q:"Q13. Article 4 enables Parliament to make \"supplemental, incidental, and consequential\" provisions. Which of the following are examples of consequential or incidental provisions?\n\n1. Redistribution of seats in the Rajya Sabha (Fourth Schedule).\n2. Transfer of pending court cases from one state high court to another.\n3. Allocation and division of government employees, assets, and liabilities between the parent state and the new state.\n\nSelect the correct answer using the code given below:",
+type:"single",
+options:["A) 1 and 2 only","B) 2 and 3 only","C) 1 and 3 only","D) 1, 2, and 3"],
+answer:"D) 1, 2, and 3"
+},
+{
+q:"Q14. In the context of the political systems of India and the USA, identify the correct statement:",
+type:"single",
+options:[
+"A) In the USA, the national boundary of any state can be altered by Congress without the consent of the state legislature.",
+"B) In India, the states created the Union, whereas, in the USA, the Union created the states.",
+"C) The USA is described as \"an indestructible Union of destructible States,\" while India is \"a destructible Union of indestructible States.\"",
+"D) The USA is \"an indestructible Union of indestructible States,\" while India is \"an indestructible Union of destructible States\"."
+],
+answer:"D) The USA is \"an indestructible Union of indestructible States,\" while India is \"an indestructible Union of destructible States\"."
+},
+{
+q:"Q15. Which of the following statements is correct regarding the relationship between Article 1 and Article 3?",
+type:"single",
+options:[
+"A) Article 1 provides the structural flexibility of the nation, while Article 3 provides its rigid identity.",
+"B) Article 1 provides the geographic and political identity of the Union, while Article 3 provides the structural flexibility to adapt internal boundaries.",
+"C) Both Article 1 and Article 3 require a special majority under Article 368 to be amended.",
+"D) Article 3 cannot be invoked if it directly alters any details specified in Article 1."
+],
+answer:"B) Article 1 provides the geographic and political identity of the Union, while Article 3 provides the structural flexibility to adapt internal boundaries."
+},
+{
+q:"Q16. Consider the historical debates surrounding the naming of the nation at the time of framing the Constitution:\n\n* Assertion (A): The Constitution of India recognizes both \"India\" and \"Bharat\" as officially valid and equal names for the country.\n* Reason (R): The Constituent Assembly unanimously rejected names like \"Hindustan\" and \"Aryavarta\" without any debate to avoid communal overtones.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"C) (A) is true, but (R) is false."
+},
+{
+q:"Q17. Analyze the nature of the Indian federation and the relationship between the Union and its constituent units:\n\n* Assertion (A): The Indian federation is described as a \"Union of States\" because the states have no right to secede from the Union.\n* Reason (R): The Indian Union is not the result of an agreement or treaty signed among sovereign states.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q18. Evaluate the territorial scope of the sovereign country under the provisions of Article 1:\n\n* Assertion (A): The \"Territory of India\" is a wider expression than the \"Union of India\".\n* Reason (R): The \"Union of India\" includes only the States, whereas the \"Territory of India\" includes States, Union Territories, and any acquired territories.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q19. Assess the legal mechanism required for integrating newly acquired foreign territories under international law:\n\n* Assertion (A): If India legally acquires a foreign territory through an international treaty or cession, a constitutional amendment under Article 368 is necessary to include it in the Territory of India.\n* Reason (R): Article 1(3)(c) is future-oriented and automatically encompasses any territory acquired by India under international law.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"D) (A) is false, but (R) is true."
+},
+{
+q:"Q20. Consider the scope of Parliament's power to admit new territories under Article 2 of the Constitution:\n\n* Assertion (A): Under Article 2, Parliament can admit a foreign territory into the Union of India as a Union Territory (UT) using a simple majority.\n* Reason (R): Article 2 specifically provides for the admission or establishment of new \"States\" only, and does not mention \"Union Territories\".",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"D) (A) is false, but (R) is true."
+},
+{
+q:"Q21. Study the unique constitutional status granted to Sikkim during its transition into the Indian Union:\n\n* Assertion (A): The 35th Constitutional Amendment Act, 1974, which made Sikkim an \"Associate State,\" was repealed within a few months of its passage.\n* Reason (R): Sikkim was fully integrated into the Indian Union as a regular, full-fledged 22nd State of India via the 36th Constitutional Amendment Act, 1975.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q22. Examine the degree of territorial integrity guaranteed to individual states under the Indian Constitution:\n\n* Assertion (A): Parliament has the absolute power to alter the boundaries or change the name of any state without the consent of that state's legislature.\n* Reason (R): The Indian Constitution establishes an indestructible Union with destructible states.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q23. Consider the procedural safeguards required to initiate the reorganization of states under Article 3:\n\n* Assertion (A): A bill proposing the reorganization of states under Article 3 can be introduced in either House of Parliament only on the prior recommendation of the President.\n* Reason (R): The President is bound by the advice of the concerned state legislature before making such a recommendation.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"C) (A) is true, but (R) is false."
+},
+{
+q:"Q24. Evaluate the role of state consultation in the process of internal boundary reorganization:\n\n* Assertion (A): The President must refer a state reorganization bill to the affected state legislature to express its views.\n* Reason (R): This step ensures that the Union Parliament has access to the local perspective and grievances of the affected population before making a final decision.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q25. Analyze the limits of the consultation process between the Union and the States during legislative modifications:\n\n* Assertion (A): If the Union Parliament modifies a state reorganization bill after receiving views from the state legislature, the modified bill must be referred back to the state legislature for a fresh round of views.\n* Reason (R): The consultative process under Article 3 is continuous and requires the state's inputs on every amendment made to the bill in Parliament.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"D) (A) is false, but (R) is true."
+},
+{
+q:"Q26. Compare the federal structures and state boundaries of India and the United States of America:\n\n* Assertion (A): In the United States, the federal government cannot alter the boundaries of a state without the consent of that state's legislature.\n* Reason (R): The United States is a federation of indestructible states formed by an agreement among those states, each of which retains its own separate constitution.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q27. Assess the constitutional procedure required for amending the First and Fourth Schedules during state reorganization:\n\n* Assertion (A): Any law made under Article 2 or Article 3 that amends the First and Fourth Schedules must be passed through the rigid procedure prescribed under Article 368.\n* Reason (R): Article 4(2) explicitly states that laws made under Articles 2 and 3 shall not be deemed to be amendments of the Constitution for the purposes of Article 368.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"D) (A) is false, but (R) is true."
+},
+{
+q:"Q28. Evaluate the scope of supplemental, incidental, and consequential laws passed under Article 4:\n\n* Assertion (A): Laws passed under Article 4 are highly comprehensive and include details regarding the division of assets, liabilities, and even the transfer of pending court cases.\n* Reason (R): Merely declaring that a new state is created is not enough; numerous administrative, legal, and financial consequences follow that must be legally resolved.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"A) Both (A) and (R) are true, and (R) is the correct explanation of (A)."
+},
+{
+q:"Q29. Study the socio-economic impacts of the reorganization of Bihar in the year 2000:\n\n* Assertion (A): The reorganization of Bihar in 2000 to carve out Jharkhand was met with complete satisfaction and consensus by the Bihar State Legislature.\n* Reason (R): The separation of Jharkhand left Bihar without its mineral-rich, industrial, and highly resource-abundant southern region.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"D) (A) is false, but (R) is true."
+},
+{
+q:"Q30. Analyze the constitutional requirements for the cession of Indian territory to a foreign state:\n\n* Assertion (A): The power to cede Indian territory to a foreign state can be exercised by Parliament through a simple majority under Article 3.\n* Reason (R): Article 3 deals only with the internal reorganization of the territory of India and does not cover the cession of Indian territory to a foreign power.",
+type:"single",
+options:[
+"A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+"B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+"C) (A) is true, but (R) is false.",
+"D) (A) is false, but (R) is true."
+],
+answer:"D) (A) is false, but (R) is true."
+}
+];
+
+function loadQuiz() {
+    const form = document.getElementById("quizForm");
+    questions.forEach((qData, index) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "question";
+        
+        const qText = document.createElement("p");
+        qText.innerText = qData.q;
+        qDiv.appendChild(qText);
+        
+        const optDiv = document.createElement("div");
+        optDiv.className = "options";
+        optDiv.id = `options_container_${index}`;
+        
+        qData.options.forEach((opt) => {
+            const label = document.createElement("label");
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `question_${index}`;
+            radio.value = opt;
+            
+            radio.addEventListener("change", function() {
+                validateAnswerInstant(index, opt, qData.answer);
+            });
+            
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(opt));
+            optDiv.appendChild(label);
+        });
+        
+        qDiv.appendChild(optDiv);
+        
+        const feedbackDiv = document.createElement("div");
+        feedbackDiv.id = `feedback_${index}`;
+        feedbackDiv.className = "instant-feedback";
+        qDiv.appendChild(feedbackDiv);
+        
+        form.appendChild(qDiv);
+    });
+}
+
+// Instant feedback and disable options function
+function validateAnswerInstant(index, selectedValue, correctAnswer) {
+    const feedback = document.getElementById(`feedback_${index}`);
+    const optionsContainer = document.getElementById(`options_container_${index}`);
+    
+    // Disable all inputs inside this options block so the answer cannot be modified
+    const inputs = optionsContainer.getElementsByTagName("input");
+    for (let i = 0; i < inputs.length; i++) {
+        inputs[i].disabled = true;
+    }
+    // Add visually disabled class
+    optionsContainer.classList.add("disabled-options");
+
+    if (selectedValue === correctAnswer) {
+        feedback.innerHTML = `<span class="correct">✓ Correct Answer!</span>`;
+    } else {
+        feedback.innerHTML = `<span class="wrong">✗ Incorrect!</span> Correct Answer is: <strong style="color:#27ae60;">${correctAnswer}</strong>`;
+    }
+}
+
+function submitQuiz() {
+    let score = 0;
+    questions.forEach((qData, index) => {
+        const selected = document.querySelector(`input[name="question_${index}"]:checked`);
+        const feedback = document.getElementById(`feedback_${index}`);
+        
+        if (selected) {
+            if (selected.value === qData.answer) {
+                score++;
+            }
+        } else {
+            feedback.innerHTML = `<span class="wrong">⚠️ Unanswered!</span> Correct: ${qData.answer}`;
+        }
+    });
+    
+    // Calculate final score percentage
+    const percentage = ((score / questions.length) * 100).toFixed(1);
+    
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `<h3>Your Final Score: ${score} / ${questions.length} (${percentage}%)</h3>`;
+    
+    if (score === questions.length) {
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }
+    
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+window.onload = loadQuiz;
+</script>
+</body>
+</html>
